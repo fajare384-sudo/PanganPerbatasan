@@ -501,8 +501,10 @@ document.addEventListener('DOMContentLoaded', ()=>{
       document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));
       document.getElementById('view-'+tab).classList.add('active');
       document.getElementById('sidebar').classList.remove('open');
-      if(tab==='peta'){ setTimeout(()=>{ if(map) map.invalidateSize(); renderMap(); }, 60); }
-      if(tab==='analisis'){ setTimeout(()=>{ renderAnalisis(); }, 60); }
+      if(tab==='ringkasan'){ renderRingkasan(); }
+      else if(tab==='peta'){ setTimeout(()=>{ if(map) map.invalidateSize(); renderMap(); }, 60); }
+      else if(tab==='analisis'){ setTimeout(()=>{ renderAnalisis(); }, 60); }
+      else if(tab==='data'){ renderDataTable(); }
     });
   });
 
